@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Run+ | Performance Running Platform</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#000;
+    --card:#0d0d0d;
+    --card-hover:#141414;
+    --border:#1f1f1f;
+    --text:#ffffff;
+    --muted:#8a8a8a;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ==========================
+HEADER
+========================== */
+
+.header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:80px;
+
+    background:rgba(0,0,0,.75);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 8%;
+
+    z-index:1000;
+}
+
+.logo{
+
+    font-size:1.8rem;
+
+    font-weight:900;
+
+    letter-spacing:2px;
+}
+
+.menu{
+
+    display:flex;
+
+    gap:35px;
+
+    list-style:none;
+}
+
+.menu a{
+
+    color:#999;
+
+    transition:.3s;
+}
+
+.menu a:hover{
+
+    color:#fff;
+}
+
+.login-btn{
+
+    padding:12px 22px;
+
+    border:1px solid #333;
+
+    border-radius:50px;
+
+    transition:.3s;
+}
+
+.login-btn:hover{
+
+    background:#fff;
+
+    color:#000;
+}
+
+/* ==========================
+HERO
+========================== */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:140px 8% 100px;
+
+    position:relative;
+}
+
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.08), transparent 35%),
+
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,.04), transparent 35%);
+}
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:900px;
+}
+
+.hero-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    border:1px solid #222;
+
+    border-radius:999px;
+
+    font-size:.8rem;
+
+    letter-spacing:2px;
+
+    color:#999;
+
+    margin-bottom:30px;
+}
+
+.hero h1{
+
+    font-size:clamp(3rem,8vw,6.5rem);
+
+    line-height:.95;
+
+    font-weight:900;
+
+    letter-spacing:-3px;
+}
+
+.hero p{
+
+    margin-top:30px;
+
+    font-size:1.1rem;
+
+    color:var(--muted);
+
+    max-width:700px;
+
+    line-height:1.8;
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:40px;
+
+    flex-wrap:wrap;
+}
+
+.btn-primary{
+
+    background:#fff;
+
+    color:#000;
+
+    padding:16px 30px;
+
+    border-radius:999px;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+}
+
+.btn-secondary{
+
+    border:1px solid #333;
+
+    padding:16px 30px;
+
+    border-radius:999px;
+
+    transition:.3s;
+}
+
+.btn-secondary:hover{
+
+    background:#111;
+}
+
+/* ==========================
+HERO STATS
+========================== */
+
+.hero-stats{
+
+    margin-top:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+}
+
+.hero-stat{
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:24px;
+
+    padding:25px;
+}
+
+.hero-stat h3{
+
+    font-size:2rem;
+
+    margin-bottom:5px;
+}
+
+.hero-stat p{
+
+    margin:0;
+
+    font-size:.9rem;
+
+    color:#888;
+}
+
+/* ==========================
+SECTIONS
+========================== */
+
+section{
+
+    padding:100px 8%;
+}
+
+.section-title{
+
+    font-size:clamp(2rem,5vw,3rem);
+
+    margin-bottom:50px;
+
+    font-weight:800;
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:24px;
+}
+
+.card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    transition:.4s;
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    background:var(--card-hover);
+
+    border-color:#333;
+}
+
+.card h3{
+
+    font-size:1.3rem;
+
+    margin-bottom:15px;
+}
+
+.card p{
+
+    color:var(--muted);
+
+    line-height:1.7;
+}
+
+/* ==========================
+MOBILE
+========================== */
+
+@media(max-width:900px){
+
+    .header{
+
+        flex-direction:column;
+
+        height:auto;
+
+        padding:20px;
+    }
+
+    .menu{
+
+        margin-top:20px;
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:18px;
+    }
+
+    .login-btn{
+
+        margin-top:20px;
+    }
+
+    .hero{
+
+        padding-top:220px;
+    }
+
+    .hero-stats{
+
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero-stats{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+
+        line-height:1.05;
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+    }
+
+    .btn-primary,
+    .btn-secondary{
+
+        text-align:center;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+RUN+
+</div>
+
+<nav>
+
+<ul class="menu">
+
+<li><a href="#">Início</a></li>
+<li><a href="planos.html">Planos</a></li>
+<li><a href="academy.html">Academy</a></li>
+<li><a href="sobre.html">Sobre</a></li>
+
+</ul>
+
+</nav>
+
+<a href="login.html" class="login-btn">
+Entrar
+</a>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="hero-tag">
+APP DE PERFORMANCE
+</div>
+
+<h1>
+Treine com inteligência.<br>
+Corra com propósito.
+</h1>
+
+<p>
+Planos personalizados, Academy, desafios, provas e acompanhamento completo da sua evolução como corredor.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#" class="btn-primary">
+Começar Agora
+</a>
+
+<a href="#" class="btn-secondary">
+Explorar Academy
+</a>
+
+</div>
+
+<div class="hero-stats">
+
+<div class="hero-stat">
+<h3>10K+</h3>
+<p>Corredores</p>
+</div>
+
+<div class="hero-stat">
+<h3>200+</h3>
+<p>Treinos</p>
+</div>
+
+<div class="hero-stat">
+<h3>50+</h3>
+<p>Aulas</p>
+</div>
+
+<div class="hero-stat">
+<h3>365</h3>
+<p>Dias de evolução</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================
+ECOSSISTEMA RUN+
+========================== -->
+
+<section>
+
+<h2 class="section-title">
+O ecossistema Run+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>🏃 Treinos</h3>
+<p>
+Planilhas inteligentes para 5km, 10km, 21km e maratona.
+</p>
+</div>
+
+<div class="card">
+<h3>🎓 Academy</h3>
+<p>
+Aprenda técnica, biomecânica, nutrição e performance.
+</p>
+</div>
+
+<div class="card">
+<h3>🏁 Corridas</h3>
+<p>
+Calendário completo de provas e inscrições.
+</p>
+</div>
+
+<div class="card">
+<h3>📈 Dashboard</h3>
+<p>
+Acompanhe sua evolução em tempo real.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+PLANOS
+========================== -->
+
+<section>
+
+<h2 class="section-title">
+Planos de Treino
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>5 KM</h3>
+<p>
+Para quem deseja correr sua primeira prova ou baixar tempo.
+</p>
+</div>
+
+<div class="card">
+<h3>10 KM</h3>
+<p>
+Aumente velocidade, resistência e consistência.
+</p>
+</div>
+
+<div class="card">
+<h3>21 KM</h3>
+<p>
+Preparação completa para meia maratona.
+</p>
+</div>
+
+<div class="card">
+<h3>42 KM</h3>
+<p>
+Estratégia avançada para maratonistas.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+ACADEMY
+========================== -->
+
+<section>
+
+<div class="card" style="
+padding:70px;
+text-align:center;
+">
+
+<span style="
+color:#888;
+letter-spacing:3px;
+font-size:.8rem;
+">
+RUN+ ACADEMY
+</span>
+
+<h2 style="
+font-size:clamp(2rem,5vw,4rem);
+margin-top:20px;
+font-weight:900;
+">
+Aprenda com especialistas.
+</h2>
+
+<p style="
+max-width:700px;
+margin:20px auto;
+color:#999;
+line-height:1.8;
+">
+Conteúdos exclusivos sobre treinamento,
+nutrição, prevenção de lesões e mentalidade
+de alta performance.
+</p>
+
+<div style="margin-top:30px;">
+
+<a href="#"
+class="btn-primary">
+Saiba mais
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+CORRIDAS
+========================== -->
+
+<section>
+
+<h2 class="section-title">
+Próximas Corridas
+</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Corrida do Círio</h3>
+<p>Belém • Outubro 2026</p>
+</div>
+
+<div class="card">
+<h3>Meia Maratona de Belém</h3>
+<p>21,1 km • Novembro 2026</p>
+</div>
+
+<div class="card">
+<h3>Maratona de São Paulo</h3>
+<p>42,2 km • Janeiro 2027</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+DEPOIMENTOS
+========================== -->
+
+<section>
+
+<h2 class="section-title">
+O que os nossos corredores dizem
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<p style="
+color:#aaa;
+line-height:1.8;
+">
+"A Run+ mudou completamente minha forma
+de treinar."
+</p>
+
+<h3 style="margin-top:25px;">
+Erick Souza
+</h3>
+
+</div>
+
+<div class="card">
+
+<p style="
+color:#aaa;
+line-height:1.8;
+">
+"Os treinos têm uma progressão muito bem construída."
+</p>
+
+<h3 style="margin-top:25px;">
+João Chaves
+</h3>
+
+</div>
+
+<div class="card">
+
+<p style="
+color:#aaa;
+line-height:1.8;
+">
+"A Academy oferece conteúdo de primeira qualidade."
+</p>
+
+<h3 style="margin-top:25px;">
+Lucas Gusmão
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+PLANOS
+========================== -->
+
+<section>
+
+<h2 class="section-title">
+Escolha seu plano
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>FREE</h3>
+
+<p style="margin-top:10px;">
+Treinos básicos.
+</p>
+
+<h2 style="
+margin-top:20px;
+font-size:2rem;
+">
+R$ 0
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>PRO</h3>
+
+<p style="margin-top:10px;">
+Academy + Treinos completos.
+</p>
+
+<h2 style="
+margin-top:20px;
+font-size:2rem;
+">
+R$ 29,90
+</h2>
+
+</div>
+
+<div class="card">
+
+<h3>ELITE</h3>
+
+<p style="margin-top:10px;">
+Experiência premium.
+</p>
+
+<h2 style="
+margin-top:20px;
+font-size:2rem;
+">
+R$ 59,90
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+CTA FINAL
+========================== -->
+
+<section>
+
+<div class="card" style="
+padding:90px 40px;
+text-align:center;
+">
+
+<h2 style="
+font-size:clamp(2.5rem,7vw,5rem);
+font-weight:900;
+">
+Sua próxima versão
+começa agora.
+</h2>
+
+<p style="
+margin-top:25px;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+color:#999;
+line-height:1.8;
+">
+Treine com inteligência,
+evolua com consistência e alcance
+sua melhor performance.
+</p>
+
+<div style="
+margin-top:40px;
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+">
+
+<a href="#" class="btn-primary">
+Começar Agora
+</a>
+
+<a href="#" class="btn-secondary">
+Conhecer Academy
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================
+FOOTER
+========================== -->
+
+<footer style="
+border-top:1px solid #1f1f1f;
+padding:80px 8%;
+text-align:center;
+">
+
+<h2 style="
+font-size:2rem;
+font-weight:900;
+">
+RUN+
+</h2>
+
+<p style="
+color:#888;
+margin-top:10px;
+">
+App de performance para corredores
+</p>
+
+<p style="
+color:#555;
+margin-top:25px;
+font-size:.85rem;
+">
+© 2026 Run+ Desenvolvido por <strong>Lucas Gusmão</strong> • Todos os direitos reservados
+</p>
+
+</footer>
+
+<!-- ==========================
+ANIMAÇÃO
+========================== -->
+
+<script>
+
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity = "1";
+
+entry.target.style.transform = "translateY(0)";
+
+}
+
+});
+
+});
+
+cards.forEach(card => {
+
+card.style.opacity = "0";
+
+card.style.transform = "translateY(30px)";
+
+card.style.transition = "0.7s ease";
+
+observer.observe(card);
+
+});
+
+</script>
+
+</body>
+</html>

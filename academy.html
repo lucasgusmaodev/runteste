@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Run+ Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#000;
+    --card:#0a0a0a;
+    --card2:#111;
+    --border:#1f1f1f;
+    --text:#fff;
+    --text-secondary:#9a9a9a;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#050505;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:900;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    color:#aaa;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    padding-top:180px;
+    padding-left:8%;
+    padding-right:8%;
+    padding-bottom:100px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    color:var(--text-secondary);
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:18px 35px;
+    background:white;
+    color:black;
+    border-radius:50px;
+    font-weight:800;
+}
+
+/* SEÇÕES */
+
+.section{
+    padding:0 8%;
+    margin-bottom:80px;
+}
+
+.section h2{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+/* CARROSSEL */
+
+.video-row{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.video-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.video-card:hover{
+    transform:translateY(-6px);
+    border-color:#444;
+}
+
+.thumbnail{
+    height:150px;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:3rem;
+}
+
+.video-content{
+    padding:20px;
+}
+
+.video-content h3{
+    margin-bottom:10px;
+}
+
+.video-content p{
+    color:var(--text-secondary);
+    font-size:.9rem;
+}
+
+/* CERTIFICADOS */
+
+.certificates{
+    padding:80px 8%;
+    border-top:1px solid var(--border);
+}
+
+.certificates h2{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.cert-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.cert-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:30px;
+}
+
+.cert-card h3{
+    margin-bottom:15px;
+}
+
+.cert-card p{
+    color:var(--text-secondary);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<header class="header">
+
+
+<div class="logo">
+    RUN+
+</div>
+
+<nav>
+
+    <ul class="menu">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="planos.html">Planos</a></li>
+        <li><a href="corridas.html">Corridas</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+
+    </ul>
+
+</nav>
+
+
+</header>
+
+<section class="hero">
+
+
+<h1>
+    Run+ Academy
+</h1>
+
+<p>
+    Aprenda com especialistas, evolua sua técnica e desenvolva hábitos que transformam corredores comuns em atletas consistentes.
+</p>
+
+<a href="#" class="hero-btn">
+    Começar Trilha
+</a>
+
+
+</section>
+
+<section class="section">
+
+
+<h2>
+    Continue Assistindo
+</h2>
+
+<div class="video-row">
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Respiração na corrida</h3>
+            <p>12 min</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Cadência eficiente</h3>
+            <p>18 min</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Como evitar lesões</h3>
+            <p>22 min</p>
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+
+<h2>
+    Técnica de Corrida
+</h2>
+
+<div class="video-row">
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Postura correta</h3>
+            <p>Técnica</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Passada eficiente</h3>
+            <p>Técnica</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Subidas e descidas</h3>
+            <p>Técnica</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Economia de corrida</h3>
+            <p>Técnica</p>
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+
+<h2>
+    Nutrição
+</h2>
+
+<div class="video-row">
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Pré-treino</h3>
+            <p>Nutrição</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Hidratação</h3>
+            <p>Nutrição</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Géis energéticos</h3>
+            <p>Nutrição</p>
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="section">
+
+
+<h2>
+    Fortalecimento
+</h2>
+
+<div class="video-row">
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Core para corredores</h3>
+            <p>Força</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Glúteos fortes</h3>
+            <p>Força</p>
+        </div>
+    </div>
+
+    <div class="video-card">
+        <div class="thumbnail">▶</div>
+        <div class="video-content">
+            <h3>Mobilidade</h3>
+            <p>Força</p>
+        </div>
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="certificates">
+
+
+<h2>
+    Certificados Run+
+</h2>
+
+<div class="cert-grid">
+
+    <div class="cert-card">
+        <h3>Fundamentos da Corrida</h3>
+        <p>Complete a trilha e desbloqueie um certificado digital.</p>
+    </div>
+
+    <div class="cert-card">
+        <h3>Nutrição para Corredores</h3>
+        <p>Aprenda estratégias nutricionais para provas e treinos.</p>
+    </div>
+
+    <div class="cert-card">
+        <h3>Performance Avançada</h3>
+        <p>Treinamento avançado para corredores experientes.</p>
+    </div>
+
+</div>
+
+
+</section>
+
+</body>
+</html>

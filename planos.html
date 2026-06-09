@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Planos | Run+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#000;
+    --card:#0a0a0a;
+    --card2:#111;
+    --border:#1f1f1f;
+
+    --text:#fff;
+    --text-secondary:#9a9a9a;
+}
+
+body{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* HEADER */
+
+.header{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:80px;
+
+    background:#050505;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 8%;
+
+    z-index:1000;
+}
+
+.logo{
+
+    font-size:1.8rem;
+
+    font-weight:900;
+
+    color:white;
+}
+
+.menu{
+
+    display:flex;
+
+    gap:25px;
+
+    list-style:none;
+}
+
+.menu a{
+
+    color:#aaa;
+
+    transition:.3s;
+}
+
+.menu a:hover{
+
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+
+    padding-top:180px;
+
+    padding-left:8%;
+
+    padding-right:8%;
+
+    text-align:center;
+
+    margin-bottom:100px;
+}
+
+.hero h1{
+
+    font-size:5rem;
+
+    font-weight:900;
+
+    margin-bottom:20px;
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:var(--text-secondary);
+
+    line-height:1.7;
+}
+
+/* PLANOS */
+
+.plans{
+
+    padding:0 8%;
+
+    margin-bottom:100px;
+}
+
+.plan-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:25px;
+}
+
+.plan-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    transition:.3s;
+}
+
+.plan-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#444;
+}
+
+.plan-name{
+
+    font-size:1.5rem;
+
+    font-weight:800;
+
+    margin-bottom:20px;
+}
+
+.price{
+
+    font-size:3rem;
+
+    font-weight:900;
+
+    margin-bottom:25px;
+}
+
+.price span{
+
+    font-size:1rem;
+
+    color:var(--text-secondary);
+}
+
+.features{
+
+    list-style:none;
+
+    margin-bottom:35px;
+}
+
+.features li{
+
+    margin-bottom:14px;
+
+    color:#d0d0d0;
+}
+
+.btn{
+
+    display:inline-block;
+
+    width:100%;
+
+    text-align:center;
+
+    padding:16px;
+
+    border-radius:50px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.btn-outline{
+
+    border:1px solid white;
+
+    color:white;
+}
+
+.btn-outline:hover{
+
+    background:white;
+
+    color:black;
+}
+
+.btn-solid{
+
+    background:white;
+
+    color:black;
+}
+
+/* POPULAR */
+
+.popular{
+
+    border:2px solid white;
+
+    position:relative;
+}
+
+.badge{
+
+    position:absolute;
+
+    top:-14px;
+
+    right:25px;
+
+    background:white;
+
+    color:black;
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+    font-size:.8rem;
+
+    font-weight:800;
+}
+
+/* COMPARAÇÃO */
+
+.compare{
+
+    padding:0 8%;
+
+    margin-bottom:100px;
+}
+
+.compare h2{
+
+    text-align:center;
+
+    font-size:2.5rem;
+
+    margin-bottom:50px;
+}
+
+.compare-table{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:25px;
+
+    overflow:hidden;
+}
+
+.row{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr 1fr 1fr;
+
+    border-bottom:1px solid var(--border);
+}
+
+.row:last-child{
+
+    border-bottom:none;
+}
+
+.cell{
+
+    padding:20px;
+}
+
+.head{
+
+    background:#090909;
+
+    font-weight:800;
+}
+
+/* FAQ */
+
+.faq{
+
+    padding:0 8%;
+
+    margin-bottom:100px;
+}
+
+.faq h2{
+
+    text-align:center;
+
+    font-size:2.5rem;
+
+    margin-bottom:50px;
+}
+
+.faq-item{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:15px;
+}
+
+.faq-item h3{
+
+    margin-bottom:10px;
+}
+
+.faq-item p{
+
+    color:var(--text-secondary);
+}
+
+/* CTA */
+
+.cta{
+
+    padding:120px 8%;
+
+    text-align:center;
+
+    border-top:1px solid var(--border);
+}
+
+.cta h2{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+}
+
+.cta p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:var(--text-secondary);
+
+    margin-bottom:40px;
+}
+
+.cta a{
+
+    display:inline-block;
+
+    background:white;
+
+    color:black;
+
+    padding:18px 40px;
+
+    border-radius:50px;
+
+    font-weight:800;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .hero h1{
+
+        font-size:3rem;
+    }
+
+    .row{
+
+        grid-template-columns:1fr;
+    }
+
+    .header{
+
+        flex-direction:column;
+
+        height:auto;
+
+        padding:20px;
+    }
+
+    .menu{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<header class="header">
+
+
+<div class="logo">
+    RUN+
+</div>
+
+<nav>
+
+    <ul class="menu">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="academy.html">Academy</a></li>
+        <li><a href="corridas.html">Corridas</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+
+    </ul>
+
+</nav>
+
+
+</header>
+
+<section class="hero">
+
+
+<h1>
+    Escolha seu próximo nível
+</h1>
+
+<p>
+    Treinos inteligentes, desafios, evolução, Academy e ferramentas para levar sua corrida para outro patamar.
+</p>
+
+
+</section>
+
+<section class="plans">
+
+<div class="plan-grid">
+
+    <div class="plan-card">
+
+        <div class="plan-name">
+            FREE
+        </div>
+
+        <div class="price">
+            R$ 0
+        </div>
+
+        <ul class="features">
+
+            <li>✓ Dashboard</li>
+            <li>✓ Calendário</li>
+            <li>✓ Desafios básicos</li>
+            <li>✓ Plano inicial</li>
+
+        </ul>
+
+        <a href="planos.html" class="btn btn-outline">
+            Começar
+        </a>
+
+    </div>
+
+    <div class="plan-card popular">
+
+        <div class="badge">
+            MAIS POPULAR
+        </div>
+
+        <div class="plan-name">
+            PRO
+        </div>
+
+        <div class="price">
+            R$ 29,90
+            <span>/mês</span>
+        </div>
+
+        <ul class="features">
+
+            <li>✓ Tudo do Free</li>
+            <li>✓ Academy completa</li>
+            <li>✓ Planilhas avançadas</li>
+            <li>✓ Evolução detalhada</li>
+            <li>✓ Certificados</li>
+
+        </ul>
+
+        <a href="#" class="btn btn-solid">
+            Assinar
+        </a>
+
+    </div>
+
+    <div class="plan-card">
+
+        <div class="plan-name">
+            ELITE
+        </div>
+
+        <div class="price">
+            R$ 59,90
+            <span>/mês</span>
+        </div>
+
+        <ul class="features">
+
+            <li>✓ Tudo do Pro</li>
+            <li>✓ Coach IA</li>
+            <li>✓ Treinos personalizados</li>
+            <li>✓ Prioridade no suporte</li>
+            <li>✓ Recursos exclusivos</li>
+
+        </ul>
+
+        <a href="#" class="btn btn-outline">
+            Assinar
+        </a>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="compare">
+
+
+<h2>
+    Compare os planos
+</h2>
+
+<div class="compare-table">
+
+    <div class="row head">
+
+        <div class="cell">Recurso</div>
+        <div class="cell">Free</div>
+        <div class="cell">Pro</div>
+        <div class="cell">Elite</div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="cell">Academy</div>
+        <div class="cell">—</div>
+        <div class="cell">✓</div>
+        <div class="cell">✓</div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="cell">Treinos personalizados</div>
+        <div class="cell">—</div>
+        <div class="cell">—</div>
+        <div class="cell">✓</div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="cell">Dashboard completo</div>
+        <div class="cell">✓</div>
+        <div class="cell">✓</div>
+        <div class="cell">✓</div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<section class="faq">
+
+
+<h2>
+    Perguntas frequentes
+</h2>
+
+<div class="faq-item">
+
+    <h3>Posso cancelar quando quiser?</h3>
+
+    <p>Sim. Não existe fidelidade.</p>
+
+</div>
+
+<div class="faq-item">
+
+    <h3>Existe período gratuito?</h3>
+
+    <p>Sim. Você pode começar pelo plano Free.</p>
+
+</div>
+
+<div class="faq-item">
+
+    <h3>Os treinos funcionam para iniciantes?</h3>
+
+    <p>Sim. Há planos desde o nível iniciante até avançado.</p>
+
+</div>
+
+
+</section>
+
+<section class="cta">
+
+
+<h2>
+    Sua próxima corrida começa agora
+</h2>
+
+<p>
+    Junte-se à Run+ e transforme seus treinos em resultados.
+</p>
+
+<a href="planos.html">
+    Começar agora
+</a>
+
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contato | Run+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#000;
+    --card:#0a0a0a;
+    --border:#1f1f1f;
+    --text:#fff;
+    --muted:#9a9a9a;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#050505;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:900;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    color:#aaa;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    padding-top:180px;
+    padding-left:8%;
+    padding-right:8%;
+    text-align:center;
+    margin-bottom:80px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* GRID */
+
+.contact-grid{
+    padding:0 8%;
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:30px;
+    margin-bottom:100px;
+}
+
+/* FORM */
+
+.form-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:40px;
+}
+
+.form-card h2{
+    margin-bottom:25px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#ccc;
+}
+
+.input-group input,
+.input-group textarea{
+
+    width:100%;
+
+    padding:16px;
+
+    background:#111;
+
+    border:1px solid #222;
+
+    border-radius:15px;
+
+    color:white;
+
+    outline:none;
+}
+
+.input-group textarea{
+    min-height:180px;
+    resize:vertical;
+}
+
+.submit-btn{
+
+    width:100%;
+
+    border:none;
+
+    background:white;
+
+    color:black;
+
+    padding:18px;
+
+    border-radius:50px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+/* INFO */
+
+.info-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    padding:40px;
+}
+
+.info-item{
+
+    margin-bottom:35px;
+}
+
+.info-item h3{
+
+    margin-bottom:10px;
+}
+
+.info-item p{
+
+    color:var(--muted);
+}
+
+/* FAQ */
+
+.faq{
+
+    padding:0 8%;
+
+    margin-bottom:100px;
+}
+
+.faq h2{
+
+    margin-bottom:30px;
+
+    font-size:2rem;
+}
+
+.faq-item{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:15px;
+}
+
+.faq-item h3{
+
+    margin-bottom:10px;
+}
+
+.faq-item p{
+
+    color:var(--muted);
+}
+
+/* SOCIAL */
+
+.social{
+
+    padding:100px 8%;
+
+    text-align:center;
+
+    border-top:1px solid var(--border);
+}
+
+.social h2{
+
+    font-size:3rem;
+
+    margin-bottom:20px;
+}
+
+.social p{
+
+    color:var(--muted);
+
+    margin-bottom:35px;
+}
+
+.social-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+}
+
+.social-links a{
+
+    border:1px solid #333;
+
+    padding:15px 25px;
+
+    border-radius:50px;
+}
+
+.social-links a:hover{
+
+    background:white;
+
+    color:black;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding-top:150px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .social h2{
+        font-size:2.2rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        RUN+
+    </div>
+
+    <nav>
+
+        <ul class="menu">
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planos.html">Planos</a></li>
+            <li><a href="academy.html">Academy</a></li>
+            <li><a href="corridas.html">Corridas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        Fale com a Run+
+    </h1>
+
+    <p>
+        Dúvidas, sugestões, suporte ou oportunidades de parceria.
+        Estamos prontos para ouvir você.
+    </p>
+
+</section>
+
+<section class="contact-grid">
+
+    <div class="form-card">
+
+        <h2>
+            Envie uma mensagem
+        </h2>
+
+        <form>
+
+            <div class="input-group">
+
+                <label>Nome</label>
+
+                <input type="text">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input type="email">
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Mensagem</label>
+
+                <textarea></textarea>
+
+            </div>
+
+            <button class="submit-btn">
+                Enviar Mensagem
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="info-card">
+
+        <div class="info-item">
+
+            <h3>Suporte</h3>
+
+            <p>
+                suporte@runplus.com
+            </p>
+
+        </div>
+
+        <div class="info-item">
+
+            <h3>Parcerias</h3>
+
+            <p>
+                parceiros@runplus.com
+            </p>
+
+        </div>
+
+        <div class="info-item">
+
+            <h3>Horário de Atendimento</h3>
+
+            <p>
+                Segunda a Sexta
+                <br>
+                09h às 18h
+            </p>
+
+        </div>
+
+        <div class="info-item">
+
+            <h3>Tempo Médio de Resposta</h3>
+
+            <p>
+                Até 24 horas úteis
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="faq">
+
+    <h2>
+        Perguntas Frequentes
+    </h2>
+
+    <div class="faq-item">
+
+        <h3>
+            Posso cancelar minha assinatura?
+        </h3>
+
+        <p>
+            Sim. Você pode cancelar a qualquer momento.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>
+            Os planos servem para iniciantes?
+        </h3>
+
+        <p>
+            Sim. Temos programas para todos os níveis.
+        </p>
+
+    </div>
+
+    <div class="faq-item">
+
+        <h3>
+            Posso sincronizar com Strava?
+        </h3>
+
+        <p>
+            Essa integração está prevista para futuras versões da plataforma.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="social">
+
+    <h2>
+        Conecte-se com a comunidade
+    </h2>
+
+    <p>
+        Acompanhe novidades, desafios e conteúdos da Run+.
+    </p>
+
+    <div class="social-links">
+
+        <a href="#">Instagram</a>
+
+        <a href="#">YouTube</a>
+
+        <a href="#">TikTok</a>
+
+        <a href="#">LinkedIn</a>
+
+    </div>
+
+</section>
+
+<script>
+
+document.querySelector("form")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    alert("Mensagem enviada com sucesso! 🚀");
+
+});
+
+</script>
+
+</body>
+</html>

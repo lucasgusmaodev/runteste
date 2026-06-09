@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calendário - Run+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* HEADER */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#0a0a0a;
+    border-bottom:1px solid #222;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:900;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    color:#aaa;
+    transition:.3s;
+}
+
+.menu a:hover{
+    color:#fff;
+}
+
+/* CONTAINER */
+
+.container{
+    padding-top:120px;
+    padding-left:8%;
+    padding-right:8%;
+    padding-bottom:80px;
+}
+
+.page-title{
+    font-size:3rem;
+    margin-bottom:40px;
+}
+
+/* PRÓXIMA PROVA */
+
+.featured-race{
+    background:#111;
+    border:1px solid #222;
+    border-radius:24px;
+    padding:40px;
+    margin-bottom:50px;
+}
+
+.section-label{
+    color:#777;
+    font-size:.8rem;
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+.featured-race h2{
+    margin-top:15px;
+    font-size:2.2rem;
+}
+
+.featured-race p{
+    margin-top:10px;
+    color:#aaa;
+}
+
+.countdown{
+    margin-top:20px;
+    display:inline-block;
+    padding:12px 18px;
+    background:#1a1a1a;
+    border:1px solid #333;
+    border-radius:999px;
+    font-weight:700;
+}
+
+/* TÍTULO */
+
+.section-title{
+    margin-bottom:25px;
+    font-size:1.8rem;
+}
+
+/* GRID */
+
+.race-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+
+.race-card{
+    background:#111;
+    border:1px solid #222;
+    border-radius:24px;
+    padding:25px;
+    transition:.3s;
+}
+
+.race-card:hover{
+    border-color:#444;
+}
+
+.race-date{
+    color:#777;
+    font-size:.85rem;
+    margin-bottom:15px;
+}
+
+.race-card h3{
+    margin-bottom:10px;
+}
+
+.race-card p{
+    color:#aaa;
+}
+
+.race-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 20px;
+    background:#fff;
+    color:#000;
+    border-radius:999px;
+    font-weight:700;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .header{
+        height:auto;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .container{
+        padding-top:150px;
+    }
+
+    .page-title{
+        font-size:2.2rem;
+    }
+
+    .featured-race h2{
+        font-size:1.8rem;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        RUN+
+    </div>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Dashboard</a></li>
+            <li><a href="modalidade.html">Treinos</a></li>
+            <li><a href="calendario.html">Calendário</a></li>
+            <li><a href="perfil.html">Perfil</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <h1 class="page-title">
+        Calendário de Corridas
+    </h1>
+
+    <section class="featured-race">
+
+        <span class="section-label">
+            SUA PRÓXIMA PROVA
+        </span>
+
+        <h2>
+            Meia Maratona de Belém
+        </h2>
+
+        <p>
+            21,1 km • 12 Outubro 2026
+        </p>
+
+        <div class="countdown">
+            Faltam 127 dias
+        </div>
+
+    </section>
+
+    <h2 class="section-title">
+        Corridas disponíveis em Belém
+    </h2>
+
+    <div class="race-grid">
+
+        <div class="race-card">
+
+            <div class="race-date">
+                28 JUN 2026
+            </div>
+
+            <h3>
+                Corrida de Icoaraci
+            </h3>
+
+            <p>
+                Belém • 5 km • 10 km
+            </p>
+
+            <a href="#" class="race-btn">
+                Inscrever-se
+            </a>
+
+        </div>
+
+        <div class="race-card">
+
+            <div class="race-date">
+                23 JUL 2026
+            </div>
+
+            <h3>
+                Corrida do Sal
+            </h3>
+
+            <p>
+                Belém • 21,1 km
+            </p>
+
+            <a href="#" class="race-btn">
+                Inscrever-se
+            </a>
+
+        </div>
+
+        <div class="race-card">
+
+            <div class="race-date">
+                05 AGO 2026
+            </div>
+
+            <h3>
+                Corrida do Sol
+            </h3>
+
+            <p>
+                Belém • 42,2 km
+            </p>
+
+            <a href="#" class="race-btn">
+                Inscrever-se
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

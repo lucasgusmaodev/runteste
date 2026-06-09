@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login Run+</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    font-family:Arial;
+    color:#fff;
+}
+
+.box{
+    width:320px;
+    padding:30px;
+    background:#111;
+    border-radius:15px;
+    border:1px solid #222;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+    border:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    cursor:pointer;
+    border-radius:8px;
+    border:none;
+    font-weight:bold;
+}
+
+.primary{
+    background:white;
+    color:black;
+}
+
+.secondary{
+    background:#222;
+    color:white;
+}
+
+p{
+    text-align:center;
+    margin-top:10px;
+    font-size:0.9rem;
+    color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2 style="text-align:center;">Run+</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Senha">
+
+    <button class="primary" id="loginBtn">Entrar</button>
+    <button class="secondary" id="registerBtn">Criar conta</button>
+
+    <p id="msg"></p>
+
+</div>
+
+<script type="module">
+
+import { auth } from "./firebase.js";
+import { 
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const msg = document.getElementById("msg");
+
+// CRIAR CONTA
+document.getElementById("registerBtn").onclick = async () => {
+    try {
+        await createUserWithEmailAndPassword(auth, email.value, password.value);
+        msg.innerText = "Conta criada com sucesso 🚀";
+    } catch (e) {
+        msg.innerText = e.message;
+    }
+};
+
+// LOGIN
+document.getElementById("loginBtn").onclick = async () => {
+    try {
+        await signInWithEmailAndPassword(auth, email.value, password.value);
+        msg.innerText = "Login OK 🚀";
+
+        setTimeout(() => {
+            window.location.href = "./dashboard/index.html";
+        }, 1000);
+
+    } catch (e) {
+        msg.innerText = e.message;
+    }
+};
+
+</script>
+
+</body>
+</html>

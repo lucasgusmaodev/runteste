@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Corridas | Run+</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#000;
+    --card:#0a0a0a;
+    --card2:#111;
+    --border:#1f1f1f;
+    --text:#fff;
+    --muted:#9a9a9a;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:white;
+}
+
+/* HEADER */
+
+.header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:80px;
+    background:#050505;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 8%;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:900;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.menu a{
+    color:#aaa;
+}
+
+.menu a:hover{
+    color:white;
+}
+
+/* HERO */
+
+.hero{
+    padding-top:180px;
+    padding-left:8%;
+    padding-right:8%;
+    text-align:center;
+    margin-bottom:80px;
+}
+
+.hero h1{
+    font-size:5rem;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+.search{
+    margin-top:40px;
+}
+
+.search input{
+    width:100%;
+    max-width:600px;
+    padding:18px;
+    background:#0f0f0f;
+    border:1px solid var(--border);
+    border-radius:50px;
+    color:white;
+    outline:none;
+}
+
+/* DESTAQUE */
+
+.featured{
+    padding:0 8%;
+    margin-bottom:80px;
+}
+
+.featured-card{
+    background:linear-gradient(
+    180deg,
+    #111,
+    #090909
+    );
+
+    border:1px solid var(--border);
+
+    border-radius:30px;
+
+    padding:50px;
+}
+
+.featured-card span{
+    color:#aaa;
+    letter-spacing:2px;
+}
+
+.featured-card h2{
+    font-size:3rem;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+.countdown{
+    display:flex;
+    gap:25px;
+    margin-top:30px;
+}
+
+.time-box{
+    background:black;
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:20px;
+    min-width:100px;
+    text-align:center;
+}
+
+.time-box strong{
+    display:block;
+    font-size:2rem;
+}
+
+/* FILTROS */
+
+.filters{
+    padding:0 8%;
+    margin-bottom:60px;
+}
+
+.filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.filter{
+    border:1px solid #333;
+    padding:12px 22px;
+    border-radius:50px;
+    cursor:pointer;
+}
+
+.filter:hover{
+    background:white;
+    color:black;
+}
+
+/* CARDS */
+
+.section{
+    padding:0 8%;
+    margin-bottom:80px;
+}
+
+.section h2{
+    margin-bottom:30px;
+    font-size:2rem;
+}
+
+.race-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.race-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.race-image{
+    height:180px;
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3rem;
+}
+
+.race-content{
+    padding:25px;
+}
+
+.race-content h3{
+    margin-bottom:10px;
+}
+
+.race-content p{
+    color:var(--muted);
+    margin-bottom:8px;
+}
+
+/* CALENDÁRIO */
+
+.calendar{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    overflow:hidden;
+}
+
+.event{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 25px;
+    border-bottom:1px solid var(--border);
+}
+
+.event:last-child{
+    border-bottom:none;
+}
+
+/* META */
+
+.goal{
+    padding:80px 8%;
+    text-align:center;
+    border-top:1px solid var(--border);
+}
+
+.goal h2{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+.goal p{
+    color:var(--muted);
+    max-width:700px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.goal button{
+    background:white;
+    color:black;
+    border:none;
+    padding:18px 35px;
+    border-radius:50px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .header{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .countdown{
+        flex-wrap:wrap;
+    }
+
+    .event{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header class="header">
+
+    <div class="logo">RUN+</div>
+
+    <nav>
+
+        <ul class="menu">
+
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planos.html">Planos</a></li>
+            <li><a href="academy.html">Academy</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>
+        Encontre sua próxima corrida
+    </h1>
+
+    <p>
+        Descubra provas, organize sua temporada e encontre novos desafios para evoluir.
+    </p>
+
+    <div class="search">
+
+        <input
+        type="text"
+        placeholder="Buscar corridas, cidades ou distâncias...">
+
+    </div>
+
+</section>
+
+<section class="featured">
+
+    <div class="featured-card">
+
+        <span>DESTAQUE</span>
+
+        <h2>
+            Maratona de São Paulo
+        </h2>
+
+        <p>
+            Prepare-se para um dos maiores eventos de corrida do Brasil.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <strong>98</strong>
+                dias
+            </div>
+
+            <div class="time-box">
+                <strong>14</strong>
+                horas
+            </div>
+
+            <div class="time-box">
+                <strong>32</strong>
+                min
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="filters">
+
+    <div class="filter-row">
+
+        <div class="filter">5 KM</div>
+        <div class="filter">10 KM</div>
+        <div class="filter">21 KM</div>
+        <div class="filter">42 KM</div>
+        <div class="filter">TRAIL</div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>
+        Corridas em Destaque
+    </h2>
+
+    <div class="race-grid">
+
+        <div class="race-card">
+
+            <div class="race-image">🏃</div>
+
+            <div class="race-content">
+
+                <h3>Meia Maratona Rio</h3>
+
+                <p>Rio de Janeiro</p>
+
+                <p>21 km</p>
+
+            </div>
+
+        </div>
+
+        <div class="race-card">
+
+            <div class="race-image">🏅</div>
+
+            <div class="race-content">
+
+                <h3>Night Run</h3>
+
+                <p>São Paulo</p>
+
+                <p>10 km</p>
+
+            </div>
+
+        </div>
+
+        <div class="race-card">
+
+            <div class="race-image">⛰️</div>
+
+            <div class="race-content">
+
+                <h3>Trail Serra</h3>
+
+                <p>Minas Gerais</p>
+
+                <p>25 km</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>
+        Calendário de Provas
+    </h2>
+
+    <div class="calendar">
+
+        <div class="event">
+            <span>15 Julho 2026</span>
+            <span>Corrida da Independência • 10 km</span>
+        </div>
+
+        <div class="event">
+            <span>02 Agosto 2026</span>
+            <span>Meia Maratona Rio • 21 km</span>
+        </div>
+
+        <div class="event">
+            <span>18 Setembro 2026</span>
+            <span>Maratona São Paulo • 42 km</span>
+        </div>
+
+        <div class="event">
+            <span>08 Novembro 2026</span>
+            <span>Trail Serra • 25 km</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="goal">
+
+    <h2>
+        Planeje sua temporada
+    </h2>
+
+    <p>
+        Escolha seus objetivos, organize suas provas e acompanhe sua preparação ao longo do ano.
+    </p>
+
+    <button>
+        Criar Meta de Temporada
+    </button>
+
+</section>
+
+</body>
+</html>
